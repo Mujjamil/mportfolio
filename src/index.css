@@ -1,0 +1,266 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 45 20% 97%;
+    --foreground: 220 15% 15%;
+
+    --card: 45 20% 95%;
+    --card-foreground: 220 15% 15%;
+
+    --popover: 45 20% 97%;
+    --popover-foreground: 220 15% 15%;
+
+    --primary: 220 15% 15%;
+    --primary-foreground: 45 20% 97%;
+
+    --secondary: 45 15% 92%;
+    --secondary-foreground: 220 15% 20%;
+
+    --muted: 45 10% 90%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 38 70% 50%;
+    --accent-foreground: 45 20% 97%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 10% 85%;
+    --input: 220 10% 85%;
+    --ring: 38 70% 50%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 45 20% 97%;
+    --sidebar-foreground: 220 15% 15%;
+    --sidebar-primary: 220 15% 15%;
+    --sidebar-primary-foreground: 45 20% 97%;
+    --sidebar-accent: 45 15% 92%;
+    --sidebar-accent-foreground: 220 15% 15%;
+    --sidebar-border: 220 10% 85%;
+    --sidebar-ring: 38 70% 50%;
+
+    /* Custom tokens */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+
+    --gold: 38 70% 50%;
+    --gold-light: 38 60% 65%;
+    --charcoal: 220 15% 15%;
+    --charcoal-light: 220 12% 25%;
+    --cream: 45 20% 97%;
+    --cream-dark: 45 15% 92%;
+  }
+
+  .dark {
+    --background: 220 15% 8%;
+    --foreground: 45 20% 95%;
+
+    --card: 220 15% 12%;
+    --card-foreground: 45 20% 95%;
+
+    --popover: 220 15% 8%;
+    --popover-foreground: 45 20% 95%;
+
+    --primary: 45 20% 95%;
+    --primary-foreground: 220 15% 8%;
+
+    --secondary: 220 12% 18%;
+    --secondary-foreground: 45 20% 95%;
+
+    --muted: 220 12% 20%;
+    --muted-foreground: 45 10% 85%;
+
+    --accent: 38 70% 55%;
+    --accent-foreground: 220 15% 8%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 12% 20%;
+    --input: 220 12% 20%;
+    --ring: 38 70% 55%;
+
+    --sidebar-background: 220 15% 10%;
+    --sidebar-foreground: 45 20% 95%;
+    --sidebar-primary: 38 70% 55%;
+    --sidebar-primary-foreground: 220 15% 8%;
+    --sidebar-accent: 220 12% 18%;
+    --sidebar-accent-foreground: 45 20% 95%;
+    --sidebar-border: 220 12% 20%;
+    --sidebar-ring: 38 70% 55%;
+
+    --gold: 38 70% 55%;
+    --gold-light: 38 60% 70%;
+    --charcoal: 45 20% 95%;
+    --charcoal-light: 45 15% 85%;
+    --cream: 220 15% 8%;
+    --cream-dark: 220 12% 12%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer components {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--foreground)) 0%, hsl(var(--muted-foreground)) 100%);
+  }
+
+  .section-padding {
+    @apply px-4 py-12 md:px-12 md:py-20 lg:px-24 lg:py-32;
+  }
+
+  .container-narrow {
+    @apply max-w-5xl mx-auto px-4 md:px-6 lg:px-8;
+  }
+
+  .container-wide {
+    @apply max-w-7xl mx-auto px-4 md:px-6 lg:px-8;
+  }
+
+  .heading-xl {
+    @apply text-4xl md:text-6xl lg:text-8xl font-medium tracking-tight leading-none;
+    font-family: var(--font-heading);
+  }
+
+  .heading-lg {
+    @apply text-2xl md:text-4xl lg:text-5xl font-medium tracking-tight;
+    font-family: var(--font-heading);
+  }
+
+  .heading-md {
+    @apply text-xl md:text-2xl lg:text-3xl font-medium tracking-tight;
+    font-family: var(--font-heading);
+  }
+
+  .body-lg {
+    @apply text-lg md:text-xl leading-relaxed;
+    font-family: var(--font-body);
+  }
+
+  .body-sm {
+    @apply text-sm leading-relaxed tracking-wide;
+    font-family: var(--font-body);
+  }
+
+  .link-underline {
+    @apply relative inline-block after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-px after:bottom-0 after:left-0 after:bg-current after:origin-bottom-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-bottom-left;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-4 bg-primary text-primary-foreground font-medium tracking-wide transition-all duration-300 hover:opacity-90;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-8 py-4 border border-primary text-primary font-medium tracking-wide transition-all duration-300 hover:bg-primary hover:text-primary-foreground;
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center px-8 py-4 bg-accent text-accent-foreground font-medium tracking-wide transition-all duration-300 hover:opacity-90 rounded-sm;
+  }
+
+  .skill-tag {
+    @apply inline-flex items-center px-4 py-2 bg-secondary text-secondary-foreground text-sm font-medium tracking-wide rounded-full transition-all duration-300 hover:bg-primary hover:text-primary-foreground;
+  }
+
+  .card-elevated {
+    @apply bg-card p-4 md:p-6 lg:p-8 transition-all duration-500 hover:shadow-xl;
+    box-shadow: 0 4px 20px -4px hsl(var(--foreground) / 0.08);
+  }
+
+  .card-elevated:hover {
+    box-shadow: 0 12px 40px -8px hsl(var(--foreground) / 0.15);
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-slide-in-left {
+    animation: slideInLeft 0.6s ease-out forwards;
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.6s ease-out forwards;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(30px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}

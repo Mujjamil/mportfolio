@@ -1,0 +1,18 @@
+node_modules/
+api/node_modules/
+backend/node_modules/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+backend/.env
+
+# Build output
+dist/
+
+# Local Netlify folder
+.netlify/
+
+# OS files
+.DS_Store
